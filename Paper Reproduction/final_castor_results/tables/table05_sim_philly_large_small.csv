@@ -1,0 +1,7 @@
+Policy,JCT all (h),JCT large (h),JCT small (h),Queue all (h),Queue large (h),Queue small (h),Paper JCT all,Paper JCT large,Paper JCT small,Paper queue all,Paper queue large,Paper queue small
+FIFO,6.7,0.05,6.65,3.17,0.02,3.16,2.64,1.04,1.6,1.86,0.94,0.92
+SJF,6.13,0.05,6.07,2.6,0.02,2.58,1.88,0.36,1.51,1.09,0.26,0.83
+Tiresias,4.84,0.05,4.79,1.12,0.02,1.1,2.57,1.31,1.26,1.75,1.19,0.55
+Pollux,3.9,0.09,3.81,0.5,0.0,0.5,2.17,1.09,1.08,1.0,1.21,0.97
+Lucid,6.07,0.05,6.02,2.53,0.02,2.51,2.1,1.32,0.78,1.26,1.21,0.05
+Castor,4.89,0.05,4.84,0.18,0.02,0.16,1.54,0.45,1.09,0.41,0.28,0.12

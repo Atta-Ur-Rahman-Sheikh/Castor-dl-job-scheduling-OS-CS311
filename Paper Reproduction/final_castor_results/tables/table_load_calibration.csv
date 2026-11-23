@@ -1,0 +1,5 @@
+workload,scale,chosen RHO,FIFO queue / JCT,target
+Philly,phys,1.0,0.758,0.6
+Venus,phys,0.5,0.692,0.6
+Philly,sim,64.0,0.388,0.7
+Venus,sim,64.0,0.554,0.7

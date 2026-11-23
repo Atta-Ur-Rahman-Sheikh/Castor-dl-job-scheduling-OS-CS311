@@ -1,0 +1,3 @@
+quantity,reproduced,paper
+"max IR reduction of BERT job, MPS vs temporal",41%,up to 43%
+max temporal/spatial IR ratio for a job pair,1.55x,about 1.92x
