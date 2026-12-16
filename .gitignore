@@ -1,0 +1,23 @@
+# Local drafts and retired reference materials
+/.local-archive/
+/Paper/
+/Presentation I/
+
+# Generated Kaggle exports and downloaded traces
+/output/
+/tmp/
+/traces/
+/profiling/
+/castor_results/
+/results/traces/
+/results/__results___files/
+/results/castor_results/
+*.zip
+
+# Local environment
+.ipynb_checkpoints/
+__pycache__/
+.venv/
+.env
+.DS_Store
+Thumbs.db

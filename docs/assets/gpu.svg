@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 200" width="256" height="200" fill="none">
+  <title>Castor scheduling jobs across four GPU lanes</title>
+  <defs>
+    <linearGradient id="board" x2="1" y2="1">
+      <stop stop-color="#164841"/><stop offset="1" stop-color="#072723"/>
+    </linearGradient>
+    <path id="pins" d="M0 0v14m20-14v14m20-14v14m20-14v14m20-14v14m20-14v14m20-14v14"/>
+    <g id="lane">
+      <circle cx="46" r="3" fill="#80ead0"/>
+      <path d="M61 0H211" stroke="#315953" stroke-width="13" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <g stroke="#53b49e" stroke-width="7" stroke-linecap="round">
+    <use href="#pins" x="68" y="7"/><use href="#pins" x="68" y="179"/>
+    <use href="#pins" transform="translate(23 40) rotate(90)"/>
+    <use href="#pins" transform="translate(247 40) rotate(90)"/>
+  </g>
+  <rect x="21" y="19" width="214" height="162" rx="23" fill="url(#board)" stroke="#52bea5" stroke-width="3"/>
+  <path d="M60 37H213m-6-5 6 5-6 5" stroke="#83b5aa" stroke-width="2" stroke-linejoin="round"/>
+  <use href="#lane" y="62"/><use href="#lane" y="92"/><use href="#lane" y="122"/><use href="#lane" y="152"/>
+  <g stroke-linecap="round" stroke-width="13">
+    <path stroke="#70e3be" d="M61 62h44m-44 60h44m27-30h41m-41 60h18"/>
+    <path stroke="#ff9471" d="M132 62h64M85 92h20"/>
+    <path stroke="#e1fff4" d="M132 122h19m26 0h34M61 152h44"/>
+  </g>
+</svg>
