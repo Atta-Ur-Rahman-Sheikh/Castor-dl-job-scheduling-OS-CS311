@@ -1,41 +1,47 @@
-<img align="right" width="23%" src="docs/assets/gpu.svg" alt="Training jobs scheduled across four GPU lanes">
+[![Castor vs. shortest job first. Mean completion time fell by 24.9% on Philly and 26.2% on Venus at 32 GPUs, then rose by 12.5% and 35.7% at 128 GPUs.](docs/assets/castor.svg)](results/tables/table_novelty_summary.csv)
 
-# Castor · GPU Job Scheduling
+# Castor: Optimizing Deep Learning Job Scheduling in Multi-Tenant GPU Clusters via Intelligent Colocation
 
-![Python](https://img.shields.io/badge/Python-12675C?style=for-the-badge&logo=python&logoColor=white)
-![PyTorch](https://img.shields.io/badge/PyTorch-CC5035?style=for-the-badge&logo=pytorch&logoColor=white)
-![Kaggle](https://img.shields.io/badge/Kaggle-245B99?style=for-the-badge&logo=kaggle&logoColor=white)
-[![MIT license](https://img.shields.io/badge/License-MIT-168774?style=for-the-badge&labelColor=142B2A)](LICENSE)
+[**Read the report**](docs/report.pdf)　·　[Slides](docs/presentation.pdf)　·　[Notebook](notebooks/castor.ipynb)　·　[Live demo](notebooks/demo.ipynb)　·　[Figures](results/figures)　·　[Data](results/tables)
 
-*Should a training job share a busy GPU now or wait for one of its own?*
+**When is it better to wait for a free GPU?** Sharing gets a training job started sooner, but both jobs can slow down. We reproduced [Castor](https://doi.org/10.1109/TCC.2025.3624752) to find out when that trade pays off.
 
-[**Report**](docs/report.pdf) · [**Slides**](docs/presentation.pdf) · [**Full notebook**](notebooks/castor.ipynb) · [**Demo**](notebooks/demo.ipynb) · [**Graphs**](results/figures) · [**Tables**](results/tables)
+We profiled 14 models on Kaggle Tesla T4 GPUs and replayed Philly and Venus job traces in a simulator. On **32 GPUs**, Castor cut mean completion time by about a quarter compared with shortest job first (SJF) using exclusive GPUs. On **128 GPUs**, exclusive SJF won on both traces.
 
-<br clear="right">
+## What we changed
 
-We reproduced [Castor](https://doi.org/10.1109/TCC.2025.3624752) for CS311 Operating Systems at GIKI. We profiled 14 models on Kaggle Tesla T4 GPUs and replayed jobs from the Philly and Venus traces in a cluster simulator.
+Three experiments on the simulated 128-GPU Philly cluster show how the scheduler’s decisions affected users.
 
-![Workflow from GPU measurements and job traces through simulation, three scheduling studies and paired evaluation](docs/assets/workflow.png)
+| Experiment | What we found |
+| :--- | :--- |
+| [Prediction error](results/figures/figN1_robustness_to_prediction_error.pdf) | Random errors of up to ±40% in slowdown estimates increased mean completion time by **10.2%** versus perfect estimates. |
+| [Queue aging](results/figures/figN2_aging_tradeoff.pdf) | Giving long-waiting jobs priority under SJF cut the longest wait by **34.8%**, but raised mean completion time by **15.1%**. |
+| [Selective sharing](results/figures/figN3_sharing_margin_and_queue_cost.pdf) | Requiring a larger predicted gain before sharing cut mean completion time by **10.4%** versus Castor, matching exclusive SJF. |
 
-## When did sharing pay off?
+<details>
+<summary><strong>Experiment workflow and paired results</strong></summary>
 
-In our [paired experiments](results/tables/table_novelty_summary.csv), Castor reduced mean job completion time on 32 GPUs. On 128 GPUs, shortest job first (SJF) with exclusive GPU access finished jobs faster on average.
+![GPU profiles and job traces feed a simulator that compares scheduling policies on identical workloads.](docs/assets/workflow.png)
 
-| Mean completion time vs. SJF | Philly | Venus |
-|:--|--:|--:|
-| 32 GPUs · 10 seeds | **24.9% lower** | **26.2% lower** |
-| 128 GPUs · 6 seeds | 12.5% higher | 35.7% higher |
+[Mean change in job completion time](results/tables/table_novelty_summary.csv) for Castor relative to exclusive SJF, averaged across paired runs. Lower is better.
 
-## Our three extensions
+| Simulated cluster | Seeds | Philly | Venus |
+| :--- | ---: | ---: | ---: |
+| 32 GPUs | 10 | −24.9% | −26.2% |
+| 128 GPUs | 6 | +12.5% | +35.7% |
 
-On the simulated **128-GPU Philly** cluster, we tested three ways scheduling decisions could go wrong.
+</details>
 
-- **[Prediction error](results/figures/figN1_robustness_to_prediction_error.pdf)** — Random errors of up to ±40% raised mean completion time by 10.2% compared with perfect slowdown estimates.
-- **[Queue aging](results/figures/figN2_aging_tradeoff.pdf)** — Giving long-waiting jobs priority cut the maximum wait under SJF by 34.8%, but increased mean completion time by 15.1%.
-- **[Selective sharing](results/figures/figN3_sharing_margin_and_queue_cost.pdf)** — We tested a minimum gain for sharing and a penalty for delaying queued jobs. The best margin setting matched exclusive SJF, cutting mean completion time by 10.4% versus Castor.
+<details>
+<summary><strong>Run the notebooks on Kaggle</strong></summary>
 
-## Run on Kaggle
+Enable Internet for trace downloads and select **GPU T4 ×2**.
 
-Import the [full notebook](notebooks/castor.ipynb), enable Internet, select **GPU T4 ×2**, and choose **Run All**. Check [data provenance](results/tables/table_data_provenance.csv) against your run to confirm both public traces loaded.
+- **[Full run](notebooks/castor.ipynb)** — Import the notebook and choose **Run All**. Check the [provenance table](results/tables/table_data_provenance.csv) against your output to confirm both public traces loaded.
+- **[Demo](notebooks/demo.ipynb)** — Attach a dataset with the [profile cache](results/castor_profile_cache.json) at its root and the [CSVs](results/tables) under `full_run/tables/`. The demo reuses saved measurements and some full-run results.
 
-For the [demo](notebooks/demo.ipynb), attach a Kaggle dataset with the [profile cache](results/castor_profile_cache.json) at its root and the [CSVs](results/tables) under `full_run/tables/`. Keep Internet enabled for trace downloads.
+</details>
+
+---
+
+**GIKI** · CS311 Operating Systems　/　[Original paper](https://doi.org/10.1109/TCC.2025.3624752)　/　[MIT license](LICENSE)
