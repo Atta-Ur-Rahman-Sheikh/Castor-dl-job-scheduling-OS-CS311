@@ -16,7 +16,7 @@ Three experiments on the simulated 128-GPU Philly cluster show how the scheduler
 | :--- | :--- |
 | [Prediction error](results/figures/figN1_robustness_to_prediction_error.pdf) | Random errors of up to ±40% in slowdown estimates increased mean completion time by **10.2%** versus perfect estimates. |
 | [Queue aging](results/figures/figN2_aging_tradeoff.pdf) | Giving long-waiting jobs priority under SJF cut the longest wait by **34.8%**, but raised mean completion time by **15.1%**. |
-| [Selective sharing](results/figures/figN3_sharing_margin_and_queue_cost.pdf) | Requiring a larger predicted gain before sharing cut mean completion time by **10.4%** versus Castor, matching exclusive SJF. |
+| [Selective sharing](results/figures/figN3_sharing_margin_and_queue_cost.pdf) | Combining a minimum gain with a queue penalty cut mean completion time by **9.8%** versus Castor, within 0.6% of exclusive SJF. |
 
 <details>
 <summary><strong>Experiment workflow and paired results</strong></summary>
@@ -32,13 +32,25 @@ Three experiments on the simulated 128-GPU Philly cluster show how the scheduler
 
 </details>
 
+## Build and run
+
+The [v1.0 release](https://github.com/Atta-Ur-Rahman-Sheikh/Castor-dl-job-scheduling-OS-CS311/tree/v1.0) uses Python notebooks on Kaggle. No compilation is needed. The notebooks use PyTorch, NumPy, pandas, SciPy, scikit-learn, XGBoost and Matplotlib.
+
+1. Download the [full notebook](notebooks/castor.ipynb) and import it into a new Kaggle notebook.
+2. Enable Internet for the Philly and Venus traces, select **GPU T4 ×2** and choose **Run All**. Allow about an hour for profiling and simulation.
+3. Download `/kaggle/working/castor_results.zip`. Compare the [data sources](results/tables/table_data_provenance.csv) first. If a trace fell back to synthetic jobs, attach the missing trace and rerun before comparing the [paired results](results/tables/table_novelty_summary.csv).
+
 <details>
-<summary><strong>Run the notebooks on Kaggle</strong></summary>
+<summary><strong>Run the shorter demo using saved measurements</strong></summary>
 
-Enable Internet for trace downloads and select **GPU T4 ×2**.
+From a checkout of this repository, run the following with Python 3.
 
-- **[Full run](notebooks/castor.ipynb)** — Import the notebook and choose **Run All**. Check the [provenance table](results/tables/table_data_provenance.csv) against your output to confirm both public traces loaded.
-- **[Demo](notebooks/demo.ipynb)** — Attach a dataset with the [profile cache](results/castor_profile_cache.json) at its root and the [CSVs](results/tables) under `full_run/tables/`. The demo reuses saved measurements and some full-run results.
+```sh
+git checkout v1.0
+python prepare_demo.py
+```
+
+Upload `castor-demo-data.zip` as a Kaggle dataset and attach it to the [demo notebook](notebooks/demo.ipynb). Check that the extracted input contains `castor_profile_cache.json` and `full_run/tables/`. Keep Internet on, then choose **Run All**. The demo reruns the main simulations and reads the aging and selective sharing studies from saved tables.
 
 </details>
 
